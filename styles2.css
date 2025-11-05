@@ -4,17 +4,6 @@ body {
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-.contacts-main {
-  margin: 45px auto;
-  padding: 24px 0;
-  width: 90%;
-  max-width: 800px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  z-index: 1;
-}
 
 .dark-btn {
   background-color: #28275b;
