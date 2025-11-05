@@ -6,13 +6,15 @@
 <title>Cinema || Series</title>
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="styles1.css" />
+<link rel="stylesheet" href="series-styles.css" />
 <script src="./script/themechange.js" defer></script>
 <script src="./script/translator.js" defer></script>
-    <script src="./script/navigation.js" defer></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="./script/seriesSearch.js"></script>
+<script src="./script/navigation.js" defer></script>
+<script src="./script/series-modal.js" defer></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="./script/seriesSearch.js"></script>
 </head>
-<body>
+<body class="series-page">
 
 <header id="top-banner" class="header-section">
     <nav class="navbar">
@@ -67,64 +69,70 @@
 <main>
   <h1 class="page-title">Series</h1>
 
-  <div class="search-bar-wrapper" style="margin-bottom: 2em;">
-  <input id="searchBar" type="text" placeholder="Search series..." autocomplete="off">
-  <div id="autocomplete-list" class="autocomplete-items"></div>
+  <div class="search-bar-wrapper">
+    <input id="searchBar" type="text" placeholder="Search series..." autocomplete="off">
+    <div id="autocomplete-list" class="autocomplete-items"></div>
   </div>  
 
   <section class="series-grid">
-    <div class="card">
-      <img src="images/image1401.jpg" alt="Series 1" />
-      <button class="add-btn">+</button>
+    <div class="card" data-series="peakyblinders">
+      <img src="images/image1401.jpg" alt="Peaky Blinders" />
       <div class="overlay">Peaky Blinders</div>
     </div>
-    <div class="card">
-      <img src="images/walter.jpg" alt="Series 2" />
-      <button class="add-btn">+</button>
+    <div class="card" data-series="breakingbad">
+      <img src="images/walter.jpg" alt="Breaking Bad" />
       <div class="overlay">Breaking Bad</div>
     </div>
-    <div class="card">
-      <img src="images/image142.jpg" alt="Series 3" />
-      <button class="add-btn">+</button>
+    <div class="card" data-series="got">
+      <img src="images/image142.jpg" alt="Game Of Thrones" />
       <div class="overlay">Game Of Thrones</div>
     </div>
-    <div class="card">
-      <img src="images/white.jpg" alt="Series 4" />
-      <button class="add-btn">+</button>
+    <div class="card" data-series="moonknight">
+      <img src="images/white.jpg" alt="Moon Knight" />
       <div class="overlay">Moon Knight</div>
     </div>
-    <div class="card">
-      <img src="images/ambal.jpg" alt="Series 5" />
-      <button class="add-btn">+</button>
+    <div class="card" data-series="reacher">
+      <img src="images/ambal.jpg" alt="Jack Reacher" />
       <div class="overlay">Jack Reacher</div>
     </div>
-    <div class="card">
-      <img src="images/ambal.jpg" alt="Series 5" />
-      <button class="add-btn">+</button>
-      <div class="overlay">Some movie...</div>
+    <div class="card" data-series="squidgame">
+      <img src="images/squidgame.jpg" alt="Squid Game" />
+      <div class="overlay">Squid Game</div>
     </div>
-    <div class="card">
-      <img src="images/ambal.jpg" alt="Series 5" />
-      <button class="add-btn">+</button>
-      <div class="overlay">Some movie...</div>
+    <div class="card" data-series="strangers">
+      <img src="images/strangerthings.jpg" alt="Stranger Things" />
+      <div class="overlay">Stranger Things</div>
     </div>
-    <div class="card">
-      <img src="images/ambal.jpg" alt="Series 5" />
-      <button class="add-btn">+</button>
-      <div class="overlay">Some movie...</div>
+    <div class="card" data-series="witcher">
+      <img src="images/witcher.jpg" alt="The Witcher" />
+      <div class="overlay">The Witcher</div>
     </div>
-    <div class="card">
-      <img src="images/ambal.jpg" alt="Series 5" />
-      <button class="add-btn">+</button>
-      <div class="overlay">Some movie...</div>
+    <div class="card" data-series="thelastofus">
+      <img src="images/lastofus.jpg" alt="The Last of Us" />
+      <div class="overlay">The Last of Us</div>
     </div>
-    <div class="card">
-      <img src="images/ambal.jpg" alt="Series 5" />
-      <button class="add-btn">+</button>
-      <div class="overlay">Some movie...  </div>
+    <div class="card" data-series="severance">
+      <img src="images/severance.jpg" alt="Severance" />
+      <div class="overlay">Severance</div>
     </div>
   </section>
 </main>
+
+<!-- Modal Window -->
+<div id="seriesModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="modal-body">
+      <div class="video-container">
+        <iframe id="seriesTrailer" width="100%" height="500" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="series-info">
+        <h2 id="seriesTitle"></h2>
+        <p id="seriesDescription"></p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <p>Team name: Oralbasar</p>

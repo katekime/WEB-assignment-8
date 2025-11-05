@@ -4,14 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cinema || Movies</title>
+<link rel="stylesheet" href="movies-modal.css">
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="styles1.css">
 <script src="./script/themechange.js" defer></script>
 <script src="./script/translator.js" defer></script>
-    <script src="./script/navigation.js" defer></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="./script/navigation.js" defer></script>
+<script src="./script/movies-modal.js" defer></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
-<body>
+<body class="movies-page">
 <div class="container">
   <header id="top-banner" class="header-section">
       <nav class="navbar">
@@ -62,62 +64,59 @@
     </select>
       </nav>
     </header>
-  <aside class="sidebar">
-    <h2 class="sidebar__title">Category</h2>
-    <ul class="sidebar__menu">
-      <li class="sidebar__item">
-        <a href="/">
-          Popular
-        </a>
-      </li>
-      <li class="sidebar__item">
-        <a href="/">
-          New
-        </a>
-      </li>
-      <li class="sidebar__item">
-        <a href="/">
-          Fights
-        </a>
-      </li>
-      <li class="sidebar__item">
-        <a href="/">
-          Comedy
-        </a>
-      </li>
-      <li class="sidebar__item">
-        <a href="/">
-          Horrors
-        </a>
-      </li>
-    </ul>
-  </aside>
+  
   <main>
     <h1 class="page-title">Movies</h1>
   
     <section class="movie-grid">
-      <div class="card">
-        <img src="./images/image126.jpg" alt="Movie 1" />
-        <button class="add-btn">+</button>
+      <div class="card" data-movie="lalaland">
+        <img src="./images/image126.jpg" alt="La La Land" />
       </div>
-      <div class="card">
-        <img src="./images/image128.jpg" alt="Movie 2" />
-        <button class="add-btn">+</button>
+      <div class="card" data-movie="bladerunner">
+        <img src="./images/image128.jpg" alt="Blade Runner 2049" />
       </div>
-      <div class="card">
-        <img src="./images/image135.jpg" alt="Movie 3" />
-        <button class="add-btn">+</button>
+      <div class="card" data-movie="venom">
+        <img src="./images/image135.jpg" alt="Venom" />
       </div>
-      <div class="card">
-        <img src="./images/image140.jpg" alt="Movie 4" />
-        <button class="add-btn">+</button>
+      <div class="card" data-movie="django">
+        <img src="./images/image140.jpg" alt="Django Unchained" />
       </div>
-      <div class="card">
-        <img src="./images/image92.jpg" alt="Movie 5" />
-        <button class="add-btn">+</button>
+      <div class="card" data-movie="barbie">
+        <img src="./images/image92.jpg" alt="Barbie" />
+      </div>
+      <div class="card" data-movie="inception">
+        <img src="./images/inception.jpg" alt="Inception" />
+      </div>
+      <div class="card" data-movie="interstellar">
+        <img src="./images/interstellar.jpg" alt="Interstellar" />
+      </div>
+      <div class="card" data-movie="joker">
+        <img src="./images/joker.jpg" alt="Joker" />
+      </div>
+      <div class="card" data-movie="parasite">
+        <img src="./images/parasite.jpg" alt="Parasite" />
+      </div>
+      <div class="card" data-movie="dune">
+        <img src="./images/dune.jpg" alt="Dune" />
       </div>
     </section>
   </main>
+
+  <!-- Modal Window -->
+  <div id="movieModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-body">
+        <div class="video-container">
+          <iframe id="movieTrailer" width="100%" height="500" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="movie-info">
+          <h2 id="movieTitle"></h2>
+          <p id="movieDescription"></p>
+        </div>
+      </div>
+    </div>
+  </div>
   
   <footer>
     <p>Team name: Oralbasar</p>
