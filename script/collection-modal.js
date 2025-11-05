@@ -1,4 +1,3 @@
-// Collection data
 const collectionsData = {
   musicals: {
     title: "Musicals Collection",
@@ -7,8 +6,7 @@ const collectionsData = {
       { name: "Barbie", type: "movie", image: "./images/image92.jpg" },
       { name: "The Greatest Showman", type: "movie", image: "./images/greatest-showman.jpg" },
       { name: "Moulin Rouge", type: "movie", image: "./images/moulin-rouge.jpg" },
-      { name: "Mamma Mia!", type: "movie", image: "./images/mamma-mia.jpg" },
-      { name: "Glee", type: "series", image: "./images/glee.jpg" }
+      { name: "Mamma Mia!", type: "movie", image: "./images/mamma-mia.jpg" }
     ]
   },
   marvel: {
@@ -18,9 +16,7 @@ const collectionsData = {
       { name: "Moon Knight", type: "series", image: "./images/white.jpg" },
       { name: "Iron Man", type: "movie", image: "./images/ironman.jpg" },
       { name: "The Avengers", type: "movie", image: "./images/avengers.jpg" },
-      { name: "Spider-Man", type: "movie", image: "./images/spiderman.jpg" },
-      { name: "WandaVision", type: "series", image: "./images/wandavision.jpg" },
-      { name: "Loki", type: "series", image: "./images/loki.jpg" }
+      { name: "Spider-Man", type: "movie", image: "./images/spiderman.jpg" }
     ]
   },
   dc: {
@@ -30,8 +26,7 @@ const collectionsData = {
       { name: "Joker", type: "movie", image: "./images/joker.jpg" },
       { name: "Wonder Woman", type: "movie", image: "./images/wonderwoman.jpg" },
       { name: "Aquaman", type: "movie", image: "./images/aquaman.jpg" },
-      { name: "The Flash", type: "series", image: "./images/flash.jpg" },
-      { name: "Peacemaker", type: "series", image: "./images/peacemaker.jpg" }
+      { name: "The Flash", type: "series", image: "./images/flash.jpg" }
     ]
   },
   johnwick: {
@@ -55,13 +50,11 @@ const collectionsData = {
   }
 };
 
-// Get modal elements
 const modal = document.getElementById('collectionModal');
 const modalTitle = document.getElementById('collectionTitle');
 const collectionItemsContainer = document.getElementById('collectionItems');
 const closeBtn = document.getElementsByClassName('close')[0];
 
-// Add click events to collection cards
 document.addEventListener('DOMContentLoaded', function() {
   console.log('Collection modal script loaded');
   
@@ -82,7 +75,6 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
-// Open collection modal
 function openCollectionModal(collectionId) {
   console.log('Opening modal for:', collectionId);
   const collection = collectionsData[collectionId];
@@ -95,7 +87,6 @@ function openCollectionModal(collectionId) {
   modalTitle.textContent = collection.title;
   collectionItemsContainer.innerHTML = '';
 
-  // Create collection items
   collection.items.forEach(item => {
     const itemDiv = document.createElement('div');
     itemDiv.className = 'collection-item';
@@ -114,7 +105,6 @@ function openCollectionModal(collectionId) {
   console.log('Modal opened');
 }
 
-// Close modal
 if (closeBtn) {
   closeBtn.onclick = function() {
     modal.style.display = 'none';

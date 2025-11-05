@@ -1,41 +1,124 @@
-    /* Series page specific styles */
 body.series-page .page-title {
-  text-align: start;
+  text-align: center;
   margin-bottom: 30px;
 }
 
-/* Styled search bar */
-.search-bar-container {
-  max-width: 500px;
+.search-bar-wrapper {
   margin: 0 auto 40px;
+  max-width: 500px;
   position: relative;
+  padding: 0 20px;
 }
 
-.search-bar-container #searchBar {
+#searchBar {
   width: 100%;
-  padding: 15px 25px;
-  border-radius: 30px;
-  border: 2px solid #523ae2;
-  background: rgba(32, 21, 77, 0.6);
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: rgba(30, 39, 73, 0.6);
+  backdrop-filter: blur(10px);
   color: #fff;
   font-size: 16px;
   font-family: 'Inter', Arial, sans-serif;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(82, 58, 226, 0.2);
-}
-
-.search-bar-container #searchBar:focus {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   outline: none;
-  border-color: #E851BE;
-  background: rgba(32, 21, 77, 0.9);
-  box-shadow: 0 6px 20px rgba(232, 81, 190, 0.4);
 }
 
-.search-bar-container #searchBar::placeholder {
-  color: #aaa;
+#searchBar::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
 }
 
-/* Series grid - bigger cards */
+#searchBar:focus {
+  border-color: rgba(82, 58, 226, 0.6);
+  background: rgba(30, 39, 73, 0.9);
+  box-shadow: 0 0 0 4px rgba(82, 58, 226, 0.1),
+              0 8px 30px rgba(82, 58, 226, 0.3);
+  transform: translateY(-2px);
+}
+
+#searchBar:hover {
+  background: rgba(30, 39, 73, 0.8);
+  border-color: rgba(82, 58, 226, 0.3);
+}
+
+.autocomplete-items {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  margin-top: 8px;
+  background: rgba(30, 39, 73, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(82, 58, 226, 0.3);
+  z-index: 10;
+  padding: 8px 0;
+  color: #fff;
+  font-family: inherit;
+  overflow: hidden;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.autocomplete-items::-webkit-scrollbar {
+  width: 6px;
+}
+
+.autocomplete-items::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.autocomplete-items::-webkit-scrollbar-thumb {
+  background: rgba(82, 58, 226, 0.6);
+  border-radius: 3px;
+}
+
+.autocomplete-items::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 58, 226, 0.8);
+}
+
+.autocomplete-item {
+  display: block;
+  padding: 12px 20px;
+  cursor: pointer;
+  background: transparent;
+  font-size: 15px;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  color: #fff;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item:active {
+  background: linear-gradient(90deg, 
+              rgba(82, 58, 226, 0.2) 0%, 
+              rgba(232, 81, 190, 0.1) 100%);
+  border-left-color: #E851BE;
+  padding-left: 24px;
+}
+
+@media (max-width: 600px) {
+  .search-bar-wrapper {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+  
+  #searchBar {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+  
+  .autocomplete-items {
+    left: 15px;
+    right: 15px;
+  }
+}
+
 body.series-page .series-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -69,12 +152,10 @@ body.series-page .series-grid .card img {
   border-radius: 18px;
 }
 
-/* Hide the + button */
 body.series-page .add-btn {
   display: none !important;
 }
 
-/* Overlay styling */
 body.series-page .overlay {
   position: absolute;
   bottom: 0;
@@ -90,7 +171,6 @@ body.series-page .overlay {
   transition: opacity 0.3s ease;
 }
 
-/* Modal styles */
 .modal {
   display: none;
   position: fixed;
@@ -196,7 +276,6 @@ body.series-page .overlay {
   color: #ddd;
 }
 
-/* Responsive design */
 @media (max-width: 1200px) {
   body.series-page .series-grid {
     grid-template-columns: repeat(4, 1fr);

@@ -1,9 +1,5 @@
-/* Remove sidebar completely */
-.sidebar {
-  display: none !important;
-}
 
-/* Make main content take full width */
+
 main {
   width: 100%;
   max-width: 100%;
@@ -13,13 +9,11 @@ main {
   align-items: center;
 }
 
-/* Center page title */
 .page-title {
   text-align: center;
   width: 100%;
 }
 
-/* Movie grid layout - 5 cards per row */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(200px, 250px));
@@ -31,7 +25,6 @@ main {
   justify-items: center;
 }
 
-/* Movie card styling */
 .card {
   position: relative;
   border-radius: 10px;
@@ -54,12 +47,10 @@ main {
   display: block;
 }
 
-/* Remove the + button */
 .add-btn {
   display: none !important;
 }
 
-/* Modal styles - matching series design */
 .modal {
   display: none;
   position: fixed;
@@ -131,7 +122,7 @@ main {
 .video-container {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  padding-bottom: 56.25%;
   height: 0;
   margin-bottom: 25px;
   border-radius: 15px;
@@ -165,7 +156,6 @@ main {
   color: #ddd;
 }
 
-/* Responsive design */
 @media (max-width: 1200px) {
   .movie-grid {
     grid-template-columns: repeat(4, minmax(200px, 250px));

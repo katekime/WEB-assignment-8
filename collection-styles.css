@@ -1,4 +1,3 @@
-/* Collection specific styles */
 .collection__images-item {
   position: relative;
   cursor: pointer;
@@ -38,7 +37,6 @@
   box-shadow: 0 6px 20px rgba(232, 81, 190, 0.6);
 }
 
-/* Modal styles */
 .modal {
   display: none;
   position: fixed;
@@ -115,7 +113,6 @@
   font-weight: 700;
 }
 
-/* Collection grid inside modal */
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -166,7 +163,6 @@
   text-transform: uppercase;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .collection-grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
